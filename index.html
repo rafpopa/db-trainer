@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<!-- saved from url=(0040)https://playful-boba-706a62.netlify.app/ -->
+<html lang="ru" style="--tg-viewport-height: 100vh; --tg-viewport-stable-height: 100vh;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=246dce7e-f22b-4e5f-a2b0-b1c3bcacf949
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<title>Тренажёр МДК.11.01</title>
+<meta name="claude:search" content="Тренажёр для подготовки к тесту МДК.11.01 по базам данных и SQL: 30 вопросов разных типов (один ответ, несколько ответов, порядок, сопоставление, слово из букв, ввод кода). Два режима: тренировка с подсветкой правильных ответов и экзамен с оценкой от 2 до 5. Лёгкий интерфейс для телефона и мини-приложения Telegram, как в приложениях для подготовки к экзамену ГАИ.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef1f6;--c:#fff;--t:#17202e;--m:#667085;--b:#d5dbe6;--p:#1f5fe0;--ok:#168a4a;--okb:#ddf4e6;--no:#d12f33;--nob:#fde3e3;--h:#fff4cc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--c:#1a202b;--t:#e7ebf3;--m:#97a1b4;--b:#2f384a;--p:#6f9cff;--ok:#46c47d;--okb:#163826;--no:#ff7173;--nob:#3f1a1b;--h:#3a3316}}
+:root[data-theme="dark"]{--bg:#10141c;--c:#1a202b;--t:#e7ebf3;--m:#97a1b4;--b:#2f384a;--p:#6f9cff;--ok:#46c47d;--okb:#163826;--no:#ff7173;--nob:#3f1a1b;--h:#3a3316}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--t);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:640px;margin:0 auto;padding:16px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:16px;margin-bottom:12px}
+button{font:inherit;color:inherit}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;background:var(--p);color:#fff;font-weight:600;margin-top:12px;cursor:pointer}
+.btn.g{background:var(--c);color:var(--t);border:1px solid var(--b)}
+.opt{display:block;width:100%;text-align:left;padding:13px 14px;margin-top:10px;border-radius:12px;border:2px solid var(--b);background:var(--c);white-space:pre-wrap;word-break:break-word;cursor:pointer}
+.opt.hint{border-color:var(--ok);background:var(--h)}
+.opt.used{border-color:var(--ok);background:var(--okb);color:var(--t);opacity:1}
+.opt.bad{border-color:var(--no);background:var(--nob)}
+.let{display:inline-block;width:auto;min-width:50px;text-align:center;margin:8px 8px 0 0;font-size:20px;font-weight:600}
+.q{white-space:pre-wrap;font-weight:600}
+.top{display:flex;justify-content:space-between;color:var(--m);font-size:14px;margin-bottom:8px}
+.top a{color:var(--m)}
+.bar{height:6px;background:var(--b);border-radius:3px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:var(--p)}
+.step{padding:10px 12px;border-radius:10px;border:1px dashed var(--b);margin-top:8px;white-space:pre-wrap}
+.step.cur{border:1px solid var(--p)}
+.step b{color:var(--ok)}
+input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:2px solid var(--b);background:var(--c);color:var(--t);font:16px ui-monospace,Consolas,monospace;margin-top:10px}
+input.bad{border-color:var(--no)}
+.hb{background:var(--h);border-radius:10px;padding:8px 12px;margin-top:10px;font:15px ui-monospace,Consolas,monospace;white-space:pre-wrap}
+.big{font-size:44px;font-weight:700;text-align:center;margin:6px 0}
+.mut{color:var(--m)}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.opt:disabled{cursor:default;color:var(--t)}
+.opt.sel{border-color:var(--p);box-shadow:inset 0 0 0 1px var(--p)}
+.opt.bad{border-color:var(--no);background:var(--nob);box-shadow:none}
+.chip{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid var(--b);background:var(--c);color:var(--t);margin:8px 6px 0 0;cursor:pointer;font-size:15px}
+.chip.on{background:var(--p);border-color:var(--p);color:#fff}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.hd .chip{margin:0;flex:none;font-size:14px}
+#tm{font-variant-numeric:tabular-nums}
+.top .low{color:var(--no);font-weight:600}
+.lbl{color:var(--m);font-size:14px;margin-top:12px}
+.err{border-top:1px solid var(--b);padding-top:12px;margin-top:12px}
+.hb.no{background:var(--nob)}
+.hb.yes{background:var(--okb)}
+.hist{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:6px 0;border-bottom:1px dashed var(--b)}
+.hist b{flex:none}
+.lnk{display:inline-block;margin-top:12px;color:var(--m);font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.ov .card{width:100%;max-width:420px;margin:0}
+</style></head>
+<body><div id="app"><div class="card"><div class="hd"><div><h2 style="margin:0 0 6px">МДК.11.01</h2><div class="mut">Технология разработки и защиты баз данных · 30 вопросов</div></div><button class="chip" onclick="cycleTheme()">Тема: Авто</button></div></div><div class="card"><b>Настройки</b><div class="lbl">Количество вопросов</div><button class="chip " onclick="setCfg('n',10)">10</button><button class="chip " onclick="setCfg('n',15)">15</button><button class="chip on" onclick="setCfg('n',30)">Все 30</button>
+<div class="lbl">Таймер на экзамене</div><button class="chip on" onclick="setCfg('timer',false)">Без таймера</button><button class="chip " onclick="setCfg('timer',true)">1 минута на вопрос</button></div>
+<div class="card"><b>Тренировка</b><div class="mut">Сначала попробуй ответить сам. Если не получается, нажми «Подсказка». После ошибки подсказка включается сама, и можно выбрать другой вариант. Вопросы с ошибкой или подсказкой попадут в работу над ошибками.</div><button class="btn" onclick="start('t')">Начать тренировку</button></div>
+<div class="card"><b>Экзамен</b><div class="mut">Без подсказок и без второй попытки. После ошибки покажем правильный ответ, а в конце будет разбор всех ошибок. Оценка: меньше 50% — 2, от 50% — 3, от 60% — 4, от 85% — 5.</div><button class="btn" onclick="start('e')">Начать экзамен</button></div></div>
+<script>
+const Q=[
+{k:'order',q:`Расположите элементы запроса в нужном порядке: поиск имён и фамилий студентов в возрасте до 19 лет с сортировкой по имени.`,o:[`SELECT FirstName, LastName`,`FROM Students`,`WHERE Age<19`,`ORDER BY FirstName`]},
+{k:'one',q:`Предикат AVG выводит`,o:[`максимальное значение`,`задаёт множество элементов`,`среднее арифметическое значение`,`выводит истину, если выполняется хотя бы одно условие из списка предложенных`],a:2},
+{k:'multi',q:`Таблица Book: ID (первичный ключ), Title (название), Author (автор, у каждой книги один), Publisher (издательство), Year (год издания).\n\nВыберите запросы, возвращающие всю информацию о книгах, изданных в издательствах «Азбука» или «Политехника»`,o:[`SELECT * FROM Book WHERE Publisher IN ('Политехника','Азбука');`,`SELECT * FROM Book WHERE Publisher = 'Политехника', Publisher ='Азбука';`,`SELECT * FROM Book WHERE Publisher ='Политехника' OR Publisher ='Азбука';`,`(SELECT * FROM Book WHERE Publisher='Политехника') UNION (SELECT * FROM Book WHERE Publisher='Азбука');`],a:[0,2,3]},
+{k:'word',q:`Команда SQL, предназначенная для выборки данных из базы? Собери слово из букв.`,a:`SELECT`},
+{k:'code',q:`Напишите запрос, который будет возвращать значения городов из таблицы «Countries».`,a:[[`select city from countries`]],s:`SELECT City FROM Countries`},
+{k:'order',q:`В каком порядке расположить элементы запроса, чтобы найти имена всех работников со всех отделов?`,o:[`SELECT employees.name, departments.name`,`FROM employees`,`LEFT JOIN departments`,`ON employees.department_id=departments.id`]},
+{k:'word',q:`База данных, состоящая из двумерных таблиц, называется… Собери слово из букв.`,a:`РЕЛЯЦИОННАЯ`},
+{k:'one',q:`Для чего в SQL используется оператор PRIVILEGUE?`,o:[`Такого оператора не существует`,`Для наделения суперпользователя правами администратора`,`Для выбора пользователей с последующим наделением их набором определённых прав`],a:0},
+{k:'one',q:`Реляционное отношение представляет собой`,o:[`логическую связь между двумя или более сущностями`,`линейно упорядоченное множество кортежей и заголовок`,`множество кортежей и заголовок`],a:2},
+{k:'match',q:`Соотнеси`,L:[`удалить строки в таблице`,`изменить значения`,`отменить изменения`,`добавить строки в таблицу`],R:[`DELETE`,`UPDATE`,`ROLLBACK`,`INSERT`]},
+{k:'code',q:`Запрос «SELECT name ___ Employees WHERE age ___ 35 AND 50» возвращает имена работников, возраст которых от 35 до 50 лет. Заполните пропущенные места.`,a:[[`from`],[`between`]],s:`FROM  и  BETWEEN`},
+{k:'one',q:`К какому результату приведёт выполнение запроса DROP DATABASE Users?`,o:[`Блокировка на внесение изменений в базу данных «Users»`,`Полное удаление базы данных «Users»`,`Удаление таблицы «Users» из текущей базы данных`],a:1},
+{k:'one',q:`Какой тип связи между таблицами одной базы данных образуется, когда объединяем два поля с первичными ключами`,o:[`один к одному`,`многие ко многим`,`индекс`,`один ко многим`],a:0},
+{k:'match',q:`Соотнеси назначение слов языка SQL`,L:[`Список полей, по которым упорядочивается вывод данных в запросе`,`Группировка результатов по указанному полю`,`Список таблиц или запросов, на основе которых формируется запрос`,`Условия отбора данных`,`Условия для группировки данных в запросе`],R:[`ORDER BY`,`GROUP BY`,`FROM`,`WHERE`,`HAVING`]},
+{k:'one',q:`Для определения номера телефона (например, +74952539312) подойдёт описание:`,o:[`Telephon CHAR(12)`,`Telephon DECIMAL(10)`,`Telephon INT`],a:0},
+{k:'one',q:`Пусть номер страхового пенсионного свидетельства состоит из 11 цифр, разделённых знаками «-», например: 063-840-013-82. Укажите правильный тип данных для его описания.`,o:[`Pens_svid INT(11)`,`Пенс_свид FLOAT`,`Пенс_свидетельство CHAR(14)`],a:2},
+{k:'one',q:`Запрос для выборки первых 14 записей из таблицы «Users» имеет вид:`,o:[`SELECT * LIMIT 14 FROM Users`,`SELECT * FROM USERS 14`,`SELECT * FROM USERS`,`SELECT * FROM Users LIMIT 14`],a:3},
+{k:'one',q:`Таблица Book: ID (первичный ключ), Title, Author, Publisher, Year. В ней две строки:\n1 | Война и мир | Толстой Л.Н. | Мысль | 1981\n2 | Война и мир | Толстой Л.Н. | Мысль | 1981\n\nЗапросы:\n(1) SELECT * FROM Book;\n(2) SELECT DISTINCT * FROM Book;\n(3) SELECT Title, Author, Publisher, Year FROM Book;\n(4) SELECT DISTINCT Title, Author, Publisher, Year FROM Book;\n\nВыберите правильное утверждение относительно результатов запросов`,o:[`Все запросы вернут одинаковое число записей`,`Запросы (1) и (2) вернут равное число записей; запросы (3) и (4) вернут также одинаковое число записей, но меньшее, чем у первой пары`,`Запросы (1) и (3) вернут равное число записей; запросы (2) и (4) вернут также одинаковое число записей, но меньшее, чем у первой пары`,`Запросы (1), (2), (3) вернут равное число записей, запрос (4) вернёт меньшее число записей`],a:3},
+{k:'one',q:`Таблица Book: ID (первичный ключ), Title, Author, Publisher, Year (целое число):\n1 | Война и мир | Толстой Л.Н. | Мысль | 1981\n2 | Казаки | Толстой Л.Н. | Азбука | 1999\n3 | Как это делалось в Одессе | Бабель И. | Азбука | 2003\n\nСоздана таблица Book1 с аналогичной структурой. Необходимо поместить в неё информацию обо всех книгах из Book, изданных до 2000-го года. Выберите правильный вариант SQL-запроса`,o:[`INSERT INTO Book1 VALUES (SELECT * FROM Book WHERE Year<2000);`,`SELECT * FROM Book WHERE Year<2000 To Book1;`,`SELECT DISTINCT Title, Author, Publisher, Year FROM Book;`,`INSERT INTO Book1 SELECT * FROM Book WHERE Year<2000;`],a:3},
+{k:'one',q:`Как изменить значение "Hansen" на "Nilsen" в колонке "LastName" таблицы Persons?`,o:[`MODIFY Persons SET LastName='Nilsen' WHERE LastName='Hansen'`,`UPDATE Persons SET LastName='Nilsen' WHERE LastName='Hansen'`,`MODIFY Persons SET LastName='Hansen' INTO LastName='Nilsen'`,`UPDATE Persons SET LastName='Nilsen' HAVING LastName='Hansen'`],a:1},
+{k:'one',q:`В таблицу Город необходимо добавить сведения о регионе и изменить тип поля Код_Города на CHAR(5). Отметьте правильный ответ:`,o:[`ALTER TABLE Город ADD Регион VARCHAR(50)\nALTER TABLE Город ALTER COLUMN Код_Города VARCHAR(5) NOT NULL`,`ALTER TABLE Город ADD Регион VARCHAR(50) NOT NULL\nALTER TABLE Город ALTER Код_Города CHAR(5) NOT NULL`,`ALTER TABLE Город ADD COLUMN Регион VARCHAR(50) NOT NULL\nALTER TABLE Город DROP Код_Города\nALTER TABLE Город ADD COLUMN Код_Города VARCHAR(5)`,`ALTER TABLE Город ADD Регион VARCHAR(50)\nALTER TABLE Город ALTER COLUMN Код_Города CHAR(5) NOT NULL`],a:3},
+{k:'one',q:`Отношение Book: ID (первичный ключ), Title, Author, Publisher, Year.\n\nЧто получится в результате выполнения выражения?\nR=(Book[Publisher <> 'Азбука' & Year <> 2000])[Title]`,o:[`Отношение R будет содержать полную информацию обо всех книгах, за исключением изданных в 2000 году или в издательстве «Азбука».`,`Отношение R будет перечень названий книг, за исключением изданий выпущенных в 2000 году в издательстве «Азбука».`,`Отношение R будет перечень названий книг, за исключением изданий выпущенных в 2000 году или в издательстве «Азбука».`,`Отношение R будет содержать полную информацию обо всех книгах, за исключением изданных в 2000 году в издательстве «Азбука»`],a:2},
+{k:'multi',q:`Таблицы: Student (ID – первичный ключ, Name) и Result (ID – внешний ключ на Student, Subject, Mark; первичный ключ составной: ID, Subject).\n\nВыберите запросы, которые приведут к ошибкам, вызванным неправильным синтаксисом или неправильными именами`,o:[`SELECT * FROM Student WHERE NOT EXISTS (SELECT * FROM Result WHERE ID=2);`,`SELECT * FROM Student WHERE Mark > 5;`,`SELECT * FROM Student GROUP BY Name;`,`SELECT S.ID FROM Student As S;`],a:[1,2]},
+{k:'one',q:`Какое выражение используется для возврата только разных значений?`,o:[`SELECT DIFFERENT`,`SELECT UNIQUE`,`SELECT DISTINCT`],a:2},
+{k:'one',q:`Выберите запрос для выборки данных из таблицы «Customers», где условием является проживание заказчика в городе Москва`,o:[`SELECT City="Moscow" FROM Customers`,`SELECT Customers WHERE City="Moscow"`,`SELECT * FROM Customers WHERE City="Moscow"`,`SELECT Customers WHERE City="Customers"`],a:2},
+{k:'code',q:`Напишите запрос, возвращающий значения из колонки «FirstName» таблицы «Users».`,a:[[`select firstname from users`]],s:`SELECT FirstName FROM Users`},
+{k:'code',q:`Какая команда используется для объединения результатов запроса без удаления дубликатов?`,a:[[`union all`]],s:`UNION ALL`},
+{k:'code',q:`В JavaScript: напишите метод объекта Date, который возвращает день месяца указанной даты по местному времени.`,a:[[`getdate()`,`getdate`]],s:`getDate()`},
+{k:'one',q:`Какое из следующих чисел можно внести в поле, описанное как DECIMAL(6,3)?`,o:[`-123.423`,`56716.222`,`-415.3567`],a:0},
+{k:'match',q:`Соотнеси операции с таблицей`,L:[`удалить таблицу`,`создать таблицу`,`изменить таблицу`],R:[`DROP TABLE`,`CREATE TABLE`,`ALTER TABLE`]},
+{k:'one',q:"Какой командой создаётся полная резервная копия БД?",o:["BACKUP DATABASE", "RESTORE DATABASE", "BACKUP LOG", "COPY DATABASE"],a:0},
+{k:'multi',q:"Какие модели восстановления поддерживает MS SQL Server?",o:["SIMPLE", "FULL", "BULK_LOGGED", "PARTIAL"],a:[0,1,2]},
+{k:'one',q:"Первичный ключ в реляционной БД служит для:",o:["однозначного выделения записи в базе данных", "связи записи с самой собой", "шифрования данных таблицы", "сортировки столбцов"],a:0},
+{k:'one',q:"Выбрать все записи из «Persons», упорядоченные по «FirstName» в обратном порядке:",o:["SELECT * FROM Persons ORDER BY FirstName DESC", "SELECT * FROM Persons ORDER BY FirstName ASC", "SELECT * FROM Persons SORT BY FirstName DESC", "SELECT * FROM Persons ORDER FirstName REVERSE"],a:0},
+{k:'one',q:"Можно ли в триггере использовать оператор ROLLBACK?",o:["да, можно отменить операцию, вызвавшую триггер", "нет, это вызовет синтаксическую ошибку", "только в DDL-триггерах", "только вне транзакции"],a:0},
+{k:'one',q:"Запрос для вставки новой записи в «Persons», в «LastName» значение «Olsen»:",o:["INSERT INTO Persons (LastName) VALUES ('Olsen')", "INSERT ('Olsen') INTO Persons (LastName)", "INSERT INTO Persons ('Olsen') INTO LastName", "UPDATE Persons SET LastName='Olsen'"],a:0},
+{k:'one',q:"Как выбрать все записи из таблицы «Persons», где «FirstName» равно «Peter» и «LastName» равно «Jackson»?",o:["SELECT * FROM Persons WHERE FirstName='Peter' AND LastName='Jackson'", "SELECT * FROM Persons WHILE FirstName='Peter' AND LastName='Jackson'", "SELECT FROM Persons WHERE FirstName like 'Peter' AND LastName like 'Jackson'", "SELECT * FROM Persons WHERE FirstName<>'Peter' AND LastName<>'Jackson'"],a:0},
+{k:'one',q:"Выбрать записи из «Persons», где «LastName» между «Hansen» и «Pettersen»:",o:["SELECT * FROM Persons WHERE LastName BETWEEN 'Hansen' AND 'Pettersen'", "SELECT * FROM Persons WHERE LastName='Hansen' AND LastName='Pettersen'", "SELECT * FROM Persons WHERE LastName IN ('Hansen','Pettersen')", "SELECT LastName>'Hansen' AND LastName<'Pettersen' FROM Persons"],a:0},
+{k:'one',q:"Какая строка выбирается при первом вызове FETCH NEXT?",o:["первая строка набора", "вторая строка набора", "последняя строка набора", "случайная строка"],a:0},
+{k:'one',q:"Выбрать записи из «Persons», где «FirstName» начинается с буквы «a»:",o:["SELECT * FROM Persons WHERE FirstName LIKE 'a%'", "SELECT * FROM Persons WHERE FirstName='a'", "SELECT * FROM Persons WHERE FirstName LIKE '%a'", "SELECT * FROM Persons WHERE FirstName='%a%'"],a:0},
+{k:'one',q:"Выбрать записи из «Persons», где «FirstName» равно «Peter»:",o:["SELECT * FROM Persons WHERE FirstName='Peter'", "SELECT * FROM Persons WHERE FirstName<>'Peter'", "SELECT [all] FROM Persons WHERE FirstName='Peter'", "SELECT * FROM Persons.FirstName='Peter'"],a:0},
+{k:'one',q:"Встроенная роль БД, дающая право только на чтение всех таблиц:",o:["db_datareader", "db_datawriter", "db_owner", "db_ddladmin"],a:0},
+{k:'one',q:"Что произойдёт при выполнении DROP PROCEDURE в момент выполнения процедуры?",o:["СУБД заблокирует удаление до завершения всех вызовов", "процедура прервётся и сразу удалится", "удалятся и таблицы, которые она использует", "процедура переименуется"],a:0},
+{k:'code',q:"Напишите SQL-команду для упорядочивания результатов.",a:[['order by']],s:'ORDER BY'},
+{k:'code',q:"Какой командой вызывается хранимая процедура в MS SQL?",a:[['exec','execute']],s:'EXEC'},
+{k:'one',q:"Как удалить записи, где значение поля «FirstName» равно «Peter»?",o:["DELETE FROM Persons WHERE FirstName = 'Peter'", "DELETE FirstName='Peter' FROM Persons", "DELETE ROW FirstName='Peter' FROM Persons", "DROP FROM Persons WHERE FirstName = 'Peter'"],a:0},
+{k:'one',q:"Какие события могут вызвать срабатывание DDL-триггера?",o:["операции CREATE, ALTER, DROP", "операции INSERT, UPDATE, DELETE", "операция SELECT", "операции COMMIT, ROLLBACK"],a:0},
+{k:'one',q:"Как разрешить грязное чтение для конкретного запроса, не меняя уровень изоляции всей транзакции?",o:["указать табличную подсказку WITH (NOLOCK)", "указать подсказку WITH (HOLDLOCK)", "выполнить SET ISOLATION LEVEL SERIALIZABLE", "выполнить COMMIT перед запросом"],a:0},
+{k:'one',q:"При каком уровне изоляции транзакций в MS SQL Server грязное чтение разрешено?",o:["READ UNCOMMITTED", "READ COMMITTED", "REPEATABLE READ", "SERIALIZABLE"],a:0},
+{k:'one',q:"Какой тип связи образуется, когда поле с первичным ключом объединяется с полем без ключа?",o:["один ко многим", "один к одному", "многие ко многим", "индекс"],a:0},
+{k:'one',q:"Как расшифровывается SQL?",o:["Структурированный язык запросов", "Система логических вопросов", "Структурированный язык вопросов", "Системно-ключевой локальный вопрос"],a:0},
+{k:'one',q:"Какое ключевое слово используется для возвращения значения из процедуры через параметр в MS SQL Server?",o:["OUTPUT", "OUT", "RETURN", "INOUT"],a:0},
+{k:'word',q:"Команда, выдающая в результате разность двух запросов. Собери слово из букв.",a:'EXCEPT'},
+{k:'one',q:"Записью реляционной базы данных является:",o:["строка таблицы", "поле таблицы", "ячейка таблицы", "столбец таблицы"],a:0},
+{k:'one',q:"Выберите команды работы с курсором в правильном порядке:",o:["DECLARE → OPEN → FETCH → CLOSE → DEALLOCATE", "OPEN → DECLARE → FETCH → CLOSE", "FETCH → DECLARE → OPEN → DEALLOCATE", "DECLARE → FETCH → OPEN → CLOSE"],a:0},
+{k:'one',q:"Кто из участников входит в серверную роль sysadmin?",o:["администраторы сервера с полными правами", "только владелец базы данных", "только системный процесс SQL Server", "пользователи с правом чтения"],a:0}
+];
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const nz=s=>s.toLowerCase().replace(/;/g,' ').replace(/\s+/g,' ').trim();
+const pl=n=>n%10==1&&n%100!=11?'вопрос':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'вопроса':'вопросов';
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const SAVE='mdk11_save',SET='mdk11_set',HIST='mdk11_hist';
+let CFG=Object.assign({n:Q.length,timer:false,theme:'auto'},LS.get(SET,{}));
+let S=null,T=null,tg=null,inTg=false,TOP=[];
+
+/* Telegram Mini App */
+function tgCall(f){try{if(inTg)f(tg)}catch(e){}}
+function tgInit(){
+  try{tg=window.Telegram&&window.Telegram.WebApp;inTg=!!(tg&&(tg.initData||(tg.platform&&tg.platform!='unknown')))}catch(e){inTg=false}
+  tgCall(w=>{w.ready();w.expand();if(w.isVersionAtLeast&&w.isVersionAtLeast('7.7'))w.disableVerticalSwipes();w.onEvent('themeChanged',applyTheme)});
+  applyTheme();guard(!!S&&!S.fin);
+}
+(function(){const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js';s.onload=tgInit;document.head.appendChild(s)})();
+function guard(on){tgCall(w=>{if(w.isVersionAtLeast&&w.isVersionAtLeast('6.2'))on?w.enableClosingConfirmation():w.disableClosingConfirmation()})}
+
+/* Тема */
+const THN={auto:'Авто',light:'Светлая',dark:'Тёмная'};
+function applyTheme(){const r=document.documentElement;let t=CFG.theme;if(t=='auto'&&inTg&&tg.colorScheme)t=tg.colorScheme;t=='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',t)}
+function cycleTheme(){CFG.theme={auto:'light',light:'dark',dark:'auto'}[CFG.theme]||'auto';LS.set(SET,CFG);applyTheme();menu()}
+function setCfg(k,v){CFG[k]=v;LS.set(SET,CFG);menu()}
+
+/* Окно подтверждения */
+function modal(t,x,ok,fn){closeModal();const d=document.createElement('div');d.className='ov';d.id='ov';d.innerHTML=`<div class="card"><b>${esc(t)}</b><div class="mut" style="margin-top:6px">${esc(x)}</div><div class="row"><button class="btn g" onclick="closeModal()">Отмена</button><button class="btn" onclick="${fn}">${esc(ok)}</button></div></div>`;d.onclick=e=>{if(e.target===d)closeModal()};document.body.appendChild(d)}
+function closeModal(){const d=$('#ov');if(d)d.remove()}
+
+/* Вспомогательное */
+function right(q){
+  if(q.k=='one')return q.o[q.a];
+  if(q.k=='multi')return q.a.map(i=>q.o[i]).join('\n');
+  if(q.k=='order')return q.o.join('\n');
+  if(q.k=='word')return q.a;
+  if(q.k=='match')return q.L.map((l,i)=>l+' → '+q.R[i]).join('\n');
+  return q.s;
+}
+const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const dt=d=>{const x=new Date(d),z=n=>String(n).padStart(2,'0');return `${z(x.getDate())}.${z(x.getMonth()+1)} ${z(x.getHours())}:${z(x.getMinutes())}`};
+const short=s=>{s=s.split('\n')[0];return s.length>70?s.slice(0,68)+'…':s};
+
+/* Сохранение попытки */
+function save(){if(S&&!S.fin)LS.set(SAVE,{m:S.m,ids:S.ids,i:S.i,ok:S.ok,bad:S.bad,errs:S.errs,left:S.left,ver:Q.length})}
+function loadSave(){const s=LS.get(SAVE,null);if(!s||s.ver!==Q.length||!Array.isArray(s.ids)||!s.ids.length||s.ids.some(i=>!Q[i])||s.i>=s.ids.length)return null;return s}
+function dropSave(){modal('Удалить незавершённую попытку?','Её больше нельзя будет продолжить.','Удалить',"LS.del(SAVE);menu()")}
+
+/* Меню */
+function menu(){
+  stopTimer();S=null;guard(false);closeModal();
+  const sv=loadSave(),H=LS.get(HIST,{}),A=H.att||[];
+  const ns=[10,15,Q.length].filter((v,i,a)=>v<=Q.length&&a.indexOf(v)==i);
+  const cn=ns.includes(CFG.n)?CFG.n:Q.length;
+  let h=`<div class="card"><div class="hd"><div><h2 style="margin:0 0 6px">МДК.11.01</h2><div class="mut">Технология разработки и защиты баз данных · ${Q.length} ${pl(Q.length)}</div></div><button class="chip" onclick="cycleTheme()">Тема: ${THN[CFG.theme]||'Авто'}</button></div></div>`;
+  if(sv)h+=`<div class="card" style="border-color:var(--p)"><b>Незавершённая попытка</b><div class="mut">${sv.m=='e'?'Экзамен':'Тренировка'} · вопрос ${sv.i+1} из ${sv.ids.length}${sv.left!=null?' · осталось '+fmt(sv.left):''}</div><div class="row"><button class="btn g" onclick="dropSave()">Удалить</button><button class="btn" onclick="resume()">Продолжить</button></div></div>`;
+  h+=`<div class="card"><b>Настройки</b><div class="lbl">Количество вопросов</div>${ns.map(n=>`<button class="chip ${cn==n?'on':''}" onclick="setCfg('n',${n})">${n==Q.length?'Все '+n:n}</button>`).join('')}
+<div class="lbl">Таймер на экзамене</div><button class="chip ${!CFG.timer?'on':''}" onclick="setCfg('timer',false)">Без таймера</button><button class="chip ${CFG.timer?'on':''}" onclick="setCfg('timer',true)">1 минута на вопрос</button></div>
+<div class="card"><b>Тренировка</b><div class="mut">Сначала попробуй ответить сам. Если не получается, нажми «Подсказка». После ошибки подсказка включается сама, и можно выбрать другой вариант. Вопросы с ошибкой или подсказкой попадут в работу над ошибками.</div><button class="btn" onclick="start('t')">Начать тренировку</button></div>
+<div class="card"><b>Экзамен</b><div class="mut">Без подсказок и без второй попытки. После ошибки покажем правильный ответ, а в конце будет разбор всех ошибок. Оценка: меньше 50% — 2, от 50% — 3, от 60% — 4, от 85% — 5.</div><button class="btn" onclick="start('e')">Начать экзамен</button></div>`;
+  if(A.length){
+    const best=A.filter(a=>a.m=='e').reduce((b,a)=>!b||a.p>b.p?a:b,null);
+    const top=Object.entries(H.err||{}).map(([k,c])=>({id:Q.findIndex(q=>q.q==k),c})).filter(x=>x.id>=0).sort((a,b)=>b.c-a.c).slice(0,5);
+    TOP=top.map(x=>x.id);
+    h+=`<div class="card"><b>Статистика</b><div class="mut" style="margin-top:6px">Попыток: ${A.length}${best?` · лучший экзамен: ${best.p}% (оценка ${best.g})`:''}</div>
+<div class="lbl">Последние попытки</div>${A.slice(0,5).map(a=>`<div class="hist"><span>${dt(a.d)} · ${a.m=='e'?'Экзамен':'Тренировка'} · ${a.n} ${pl(a.n)}</span><b>${a.p}%${a.g?' · '+a.g:''}</b></div>`).join('')}
+${top.length?`<div class="lbl">Чаще всего ошибки</div>${top.map(x=>`<div class="hist"><span>${esc(short(Q[x.id].q))}</span><b style="color:var(--no)">×${x.c}</b></div>`).join('')}<button class="btn g" onclick="start('t',sh(TOP))">Потренировать эти вопросы</button>`:''}
+<a href="#" class="lnk" onclick="modal('Сбросить статистику?','История попыток и счётчики ошибок будут удалены.','Сбросить','LS.del(HIST);menu()');return false">Сбросить статистику</a></div>`;
+  }
+  app.innerHTML=h;
+}
+
+/* Попытка */
+function start(m,ids){
+  closeModal();
+  const n=[10,15].includes(CFG.n)?CFG.n:Q.length;
+  ids=ids||sh(Q.map((_,i)=>i)).slice(0,n);
+  S={m,ids,i:0,ok:0,bad:0,errs:[],left:m=='e'&&CFG.timer?ids.length*60000:null};
+  begin();
+}
+function resume(){const s=loadSave();if(!s)return menu();S=s;begin()}
+function begin(){guard(true);startTimer();show()}
+function show(){
+  const q=Q[S.ids[S.i]];
+  Object.assign(S,{q,mist:false,hint:false,usedHint:false,done:false,res:null,taps:[],used:new Set(),sel:new Set(),badSet:null,badIn:null,your:'',note:'',L:null,vals:null});
+  if(q.k!='code'){
+    let pool,exp,ord=true;
+    if(q.k=='one'){pool=q.o;exp=[q.o[q.a]];ord=false}
+    else if(q.k=='multi'){pool=q.o;exp=q.a.map(i=>q.o[i]);ord=false}
+    else if(q.k=='order'){pool=q.o;exp=q.o}
+    else if(q.k=='word'){pool=[...q.a];exp=pool}
+    else{const p=sh(q.L.map((_,i)=>i));S.L=p.map(i=>q.L[i]);exp=p.map(i=>q.R[i]);pool=q.R}
+    S.pool=sh(pool);S.exp=exp;S.ord=ord;
+  }
+  save();draw();window.scrollTo(0,0);
+  if(q.k=='code')setTimeout(()=>{const el=$('#in0');if(el)try{el.focus({preventScroll:true})}catch(e){}},50);
+}
+function draw(){
+  const q=S.q,t=S.m=='t',n=S.taps.length,N=S.ids.length,fail=!t&&S.done&&S.res===false;
+  if(q.k=='code'){const ins=[...document.querySelectorAll('#app input')];if(ins.length)S.vals=ins.map(e=>e.value)}
+  let h=`<div class="top"><span>Вопрос ${S.i+1} из ${N}</span>${S.left!=null?`<span id="tm" class="${S.left<60000?'low':''}">⏱ ${fmt(S.left)}</span>`:''}<a href="#" onclick="askExit();return false">В меню</a></div><div class="bar"><i style="width:${S.i/N*100}%"></i></div><div class="card"><div class="q">${esc(q.q)}</div>`;
+  if(q.k=='multi')h+=`<div class="mut" style="margin-top:6px">Выберите все верные варианты (их несколько), затем нажмите «Готово».</div>`;
+  if(q.k=='match')h+=S.L.map((l,i)=>`<div class="step ${i==n&&!S.done?'cur':''}">${esc(l)}${i<n?' → <b>'+esc(S.exp[i])+'</b>':''}</div>`).join('');
+  if(q.k=='order')h+=`<div class="step">${S.taps.map(i=>esc(S.pool[i])).join('\n')||'…'}</div>`;
+  if(q.k=='word')h+=`<div class="step" style="font-size:22px;letter-spacing:2px">${S.taps.map(i=>esc(S.pool[i])).join('')||'…'}</div>`;
+  if(q.k=='code'){
+    h+=(t&&S.hint?`<div class="hb">Образец: ${esc(q.s)}</div>`:'')+q.a.map((_,i)=>`<input id="in${i}" class="${S.badIn&&S.badIn[i]?'bad':''}" ${S.done?'disabled':''} autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${q.a.length>1?'Пропуск '+(i+1):'Ответ'}">`).join('');
+    if(!S.done)h+=`<button class="btn" onclick="chk()">Проверить</button>`;
+  }else{
+    h+=S.pool.map((p,i)=>{
+      const isR=S.exp.includes(p);
+      const u=S.used.has(i)||(fail&&(q.k=='one'||q.k=='multi')&&isR);
+      const bad=S.badSet&&S.badSet.has(i);
+      const sel=!u&&S.sel.has(i);
+      const hint=t&&S.hint&&!S.done&&!u&&!sel&&(S.ord?p==S.exp[n]:isR);
+      return `<button id="b${i}" class="opt ${q.k=='word'?'let':''} ${u?'used':''} ${sel?'sel':''} ${hint?'hint':''} ${bad?'bad':''}" ${u||S.done?'disabled':''} onclick="${q.k=='multi'?'pick':'tap'}(${i})">${esc(p)}</button>`}).join('');
+    if(q.k=='multi'&&!S.done)h+=`<button class="btn" onclick="ready()">Готово</button>`;
+  }
+  if(S.note&&!S.done)h+=`<div style="margin-top:10px;color:var(--no)">${esc(S.note)}</div>`;
+  if(t&&!S.done&&!S.hint)h+=`<button class="btn g" onclick="useHint()">💡 Подсказка</button>`;
+  h+='</div>';
+  if(S.done&&(t||S.res===false)){
+    let msg;
+    if(!t)msg=`<b style="color:var(--no)">Неверно.</b> Правильный ответ:<div class="hb">${esc(right(q))}</div>`;
+    else if(S.res)msg='<b style="color:var(--ok)">Верно!</b>';
+    else if(S.mist)msg='Ответ засчитан как неверный: были ошибки. Вопрос попадёт в работу над ошибками.';
+    else msg='Верно, но с подсказкой. Вопрос попадёт в работу над ошибками, чтобы повторить его без подсказки.';
+    h+=`<div class="card" style="border-color:var(--${S.res?'ok':'no'})">${msg}</div><button class="btn" id="go" onclick="go()">${S.i==N-1?'Показать итог':'Далее'}</button>`;
+  }
+  app.innerHTML=h;
+  if(S.vals)S.vals.forEach((v,i)=>{const el=$('#in'+i);if(el)el.value=v});
+  const g=$('#go');if(g&&g.scrollIntoView)g.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function useHint(){if(S.done)return;S.hint=true;S.usedHint=true;draw()}
+function miss(y,bs){
+  if(!S.mist){S.mist=true;S.your=y}
+  S.badSet=bs;
+  if(S.m=='e'){S.done=true;S.res=false;draw();return}
+  S.hint=true;draw();
+  const q=S.q;setTimeout(()=>{if(S&&S.q===q&&!S.done&&S.badSet===bs){S.badSet=null;draw()}},700);
+}
+function tap(i){
+  if(S.done)return;
+  const q=S.q,p=S.pool[i],n=S.taps.length,ok=S.ord?p==S.exp[n]:S.exp.includes(p);
+  if(ok){S.taps.push(i);S.used.add(i);S.note='';S.taps.length==S.exp.length?fin():draw();return}
+  const built=S.taps.map(j=>S.pool[j]).join(q.k=='word'?'':'\n');
+  let y;
+  if(q.k=='one')y=p;
+  else if(q.k=='match')y=`${S.L[n]} → ${p}`;
+  else if(q.k=='word')y=`Собрано: ${built||'—'}, затем выбрана буква: ${p}`;
+  else y=(built?built+'\n':'')+p+'   ← здесь ошибка';
+  miss(y,new Set([i]));
+}
+function pick(i){if(S.done)return;S.sel.has(i)?S.sel.delete(i):S.sel.add(i);S.note='';draw()}
+function ready(){
+  if(S.done)return;
+  const ch=[...S.sel],ps=ch.map(i=>S.pool[i]);
+  if(!ch.length){S.note='Выберите хотя бы один вариант.';draw();return}
+  if(ps.length==S.exp.length&&ps.every(p=>S.exp.includes(p))){S.used=new Set(ch);S.sel=new Set();fin();return}
+  const wrong=ch.filter(i=>!S.exp.includes(S.pool[i]));
+  if(S.m=='t'){S.note=wrong.length?'Есть неверные варианты, они отмечены красным.':'Выбраны не все верные варианты.';wrong.forEach(i=>S.sel.delete(i))}
+  miss(ps.join('\n'),new Set(wrong));
+}
+function chk(){
+  if(S.done)return;
+  const v=S.q.a.map((_,i)=>$('#in'+i).value);
+  if(v.every(x=>!x.trim())){S.note='Введите ответ.';draw();return}
+  const bad=S.q.a.map((alts,i)=>!alts.some(a=>nz(a)==nz(v[i])));
+  if(!bad.some(Boolean)){S.badIn=null;fin();return}
+  S.badIn=bad;
+  if(!S.mist){S.mist=true;S.your=v.map(x=>x.trim()||'(пусто)').join(' | ')}
+  if(S.m=='e'){S.done=true;S.res=false;draw();return}
+  S.hint=true;S.note='Неверно. Сверься с образцом и попробуй ещё раз.';draw();
+  const el=$('#in'+bad.indexOf(true));if(el)try{el.focus({preventScroll:true})}catch(e){}
+}
+function fin(){
+  S.done=true;S.badSet=null;S.note='';
+  if(S.m=='e'){S.res=true;draw();const q=S.q;setTimeout(()=>{if(S&&S.q===q&&S.done)next(true)},400);return}
+  S.res=!S.mist&&!S.usedHint;draw();
+}
+function go(){if(S&&S.done)next(S.res)}
+function commit(r){
+  if(r)S.ok++;else{S.bad++;S.errs.push({id:S.ids[S.i],y:S.your||(S.usedHint?'Ответ дан с подсказкой':'—')})}
+  S.i++;S.done=false;
+}
+function next(r){commit(r);S.i<S.ids.length?show():result()}
+function askExit(){modal('Выйти в меню?','Попытка сохранится, её можно будет продолжить из меню.','Выйти','exitNow()')}
+function exitNow(){closeModal();if(!S)return menu();if(S.done){commit(S.res);if(S.i>=S.ids.length)return result()}save();menu()}
+
+/* Таймер */
+function stopTimer(){if(T){clearInterval(T);T=null}}
+function startTimer(){
+  stopTimer();if(!S||S.left==null)return;
+  let last=Date.now();
+  T=setInterval(()=>{
+    if(!S||S.fin){stopTimer();return}
+    const now=Date.now();S.left-=now-last;last=now;
+    if(S.left<=0){S.left=0;timeUp();return}
+    const el=$('#tm');if(el){el.textContent='⏱ '+fmt(S.left);el.classList.toggle('low',S.left<60000)}
+    save();
+  },1000);
+}
+function timeUp(){
+  stopTimer();closeModal();
+  if(S.done)commit(S.res);
+  while(S.i<S.ids.length){S.bad++;S.errs.push({id:S.ids[S.i],y:'Не успели ответить: время вышло'});S.i++}
+  S.timeout=true;result();
+}
+
+/* Итог */
+function result(){
+  stopTimer();S.fin=true;guard(false);LS.del(SAVE);closeModal();
+  const N=S.ids.length,raw=S.ok/N*100,p=Math.round(raw*10)/10,e=S.m=='e',g=raw<50?2:raw<60?3:raw<85?4:5;
+  const H=LS.get(HIST,{});H.att=H.att||[];H.err=H.err||{};
+  H.att.unshift({d:Date.now(),m:S.m,n:N,ok:S.ok,p,g:e?g:null});H.att=H.att.slice(0,50);
+  S.errs.forEach(x=>{const k=Q[x.id].q;H.err[k]=(H.err[k]||0)+1});
+  LS.set(HIST,H);
+  let h=`<div class="card"><div class="mut" style="text-align:center">${e?'Экзамен завершён':'Тренировка завершена'}${S.timeout?' · время вышло':''}</div>
+${e?`<div class="big" style="color:var(--${g>2?'ok':'no'})">Оценка: ${g}</div>`:''}
+<div class="big">${p}%</div><div class="mut" style="text-align:center">правильных ответов</div>
+<div class="row" style="margin-top:12px"><div class="step" style="text-align:center"><b>${S.ok}</b><br>верно</div><div class="step" style="text-align:center"><b style="color:var(--no)">${S.bad}</b><br>неверно</div></div>
+<div class="mut" style="margin-top:12px">Процент ошибок: ${Math.round((100-raw)*10)/10}%.${e&&g==2?' Чтобы сдать, пройди экзамен заново.':''}${e?'':' В тренировке ответ засчитывается как верный, если не было ни ошибок, ни подсказок.'}</div>
+<div class="row"><button class="btn g" onclick="menu()">В меню</button><button class="btn" onclick="start('${S.m}')">Пройти заново</button></div>
+${S.errs.length?`<button class="btn" onclick="retryErr()">Повторить ошибки в тренировке (${S.errs.length})</button>`:''}</div>`;
+  if(S.errs.length)h+=`<div class="card"><b>Работа над ошибками</b>${S.errs.map((x,k)=>{const q=Q[x.id];return `<div class="err"><div class="q">${k+1}. ${esc(q.q)}</div><div class="lbl">Ваш ответ</div><div class="hb no">${esc(x.y)}</div><div class="lbl">Правильный ответ</div><div class="hb yes">${esc(right(q))}</div></div>`}).join('')}</div>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function retryErr(){start('t',sh([...new Set(S.errs.map(x=>x.id))]))}
+
+document.addEventListener('keydown',e=>{
+  if(e.key!='Enter'||!S||S.fin||!S.q||$('#ov'))return;
+  if(S.done){if($('#go')){e.preventDefault();go()}}
+  else if(S.q.k=='code'){e.preventDefault();chk()}
+});
+applyTheme();
+menu();
+</script>
+</body></html>
